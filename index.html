@@ -1,149 +1,61 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AgriData Togo</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Georgia, serif; color: #1a1a1a; background: #fafafa; }
-        header { background: #1a3a1a; color: white; padding: 40px 20px; text-align: center; }
-        header h1 { font-size: 2.2em; letter-spacing: 2px; }
-        header p { margin-top: 10px; font-size: 1.1em; opacity: 0.85; }
-        .tag { display: inline-block; background: #2d6a2d; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.85em; margin-top: 12px; }
-        section { max-width: 860px; margin: 50px auto; padding: 0 20px; }
-        h2 { font-size: 1.4em; border-left: 4px solid #2d6a2d; padding-left: 12px; margin-bottom: 20px; }
-        p { line-height: 1.8; margin-bottom: 16px; color: #333; }
-        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 30px 0; }
-        .stat { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 20px; text-align: center; }
-        .stat .number { font-size: 2em; font-weight: bold; color: #2d6a2d; }
-        .stat .label { font-size: 0.85em; color: #666; margin-top: 6px; }
-        .regions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 20px 0; }
-        .region { background: white; border: 1px solid #ddd; border-radius: 6px; padding: 14px; }
-        .region strong { color: #2d6a2d; }
-        .partners { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 24px; margin: 20px 0; }
-        .partners p { margin: 8px 0; }
-        .links a { display: inline-block; margin: 8px 8px 8px 0; padding: 10px 20px; background: #1a3a1a; color: white; text-decoration: none; border-radius: 4px; font-size: 0.9em; }
-        .links a:hover { background: #2d6a2d; }
-        .contact { background: #1a3a1a; color: white; padding: 40px 20px; text-align: center; margin-top: 60px; }
-        .contact a { color: #90ee90; }
-        footer { text-align: center; padding: 20px; font-size: 0.8em; color: #999; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgriData Togo</title>
+<meta name="description" content="Relevés hebdomadaires des prix agricoles sur les marchés de la région de la Kara, au Togo.">
+<style>
+:root{--bg:#fbfaf6;--fg:#222622;--mut:#666d66;--ac:#1f5c3d;--rule:#d8d5c8;--bad:#9b2d20;--box:#f1efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#171b18;--fg:#e6e9e5;--mut:#9ca69e;--ac:#6bbd92;--rule:#34403a;--bad:#ff9080;--box:#202722}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.65 Georgia,'Times New Roman',serif;padding-inline:20px}
+.w{max-width:40rem;margin:0 auto;padding-block:24px 56px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;font:15px/1.4 system-ui,sans-serif;padding-bottom:14px;border-bottom:1px solid var(--rule);margin-bottom:34px}
+nav b{margin-right:auto}nav a{color:var(--fg)}
+h1{font-size:34px;line-height:1.2;margin:0 0 6px;font-weight:700}h2{font-size:22px;margin:40px 0 8px;line-height:1.3}
+p{margin:0 0 14px}ul{margin:0 0 14px;padding-left:22px}li{margin-bottom:5px}a{color:var(--ac)}
+.lead{font-size:20px;color:var(--mut);margin-bottom:22px}.mut{color:var(--mut)}
+footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--rule);font:14px/1.5 system-ui,sans-serif;color:var(--mut)}
+</style>
 </head>
 <body>
+<div class="w">
+<nav><b>AgriData Togo</b><a href="./">Accueil</a><a href="verifier.html">Vérifier une attestation</a></nav>
+<h1>AgriData Togo</h1>
+<p class="lead">Les prix des produits vivriers sur les marchés de la région de la Kara, relevés chaque semaine.</p>
+<p>AgriData Togo suit les prix de huit produits sur des marchés de Kara, Bassar, Bafilo et Niamtougou. Les relevés sont faits par des enquêteurs bénévoles. Chaque prix est accompagné d'une photo, et chaque fiche est contrôlée avant d'entrer dans la base. Le projet est dirigé par Justin Kelem, licencié en mathématiques de l'Université de Kara.</p>
 
-<header>
-    <h1>AgriData Togo</h1>
-    <p>AI-Powered Agricultural Price Intelligence for West Africa</p>
-    <span class="tag">Independent Research Project — Togo, 2026</span>
-</header>
+<h2>Pourquoi relever ces prix</h2>
+<p>Le prix du maïs, du soja ou de l'igname n'est pas le même d'un marché à l'autre ni d'une semaine à l'autre. Un suivi officiel existe : le Programme alimentaire mondial et la Direction de la planification et des statistiques agricoles publient chaque mois un bulletin sur quatre produits (maïs blanc, niébé blanc, sorgho rouge, riz local décortiqué), à partir de prix collectés sur 117 marchés. Ce bulletin présente des prix moyens nationaux (<a href="https://agriculture.gouv.tg/wp-content/uploads/2026/09/Togo-Bulletin_Conjoint_PAM_DPSSE_Aout2026.pdf">bulletin d'août 2026</a>).</p>
+<p>AgriData mesure plus près du terrain : un prix par stand et par produit, avec la quantité, le type de vendeur, l'origine et la qualité. Quand la base sera assez longue, elle servira à étudier les variations de prix après la récolte.</p>
 
-<section>
-    <h2>Mission</h2>
-    <p>
-        AgriData Togo is an independent data science research initiative focused on
-        modeling agricultural price volatility and post-harvest loss across the five
-        regions of Togo. Using machine learning and a national network of field
-        data collectors, we build predictive systems that give smallholder farmers
-        and institutional actors a 30-60 day price forecast horizon.
-    </p>
-    <p>
-        This project addresses a critical information asymmetry: farmers sell at
-        harvest when prices are lowest, while intermediaries hold stock and sell
-        at peak prices. Data-driven early warning systems can rebalance this dynamic.
-    </p>
-</section>
+<h2>Comment se fait la collecte</h2>
+<ul>
+<li>Chaque enquêteur a un marché, un jour de collecte et une liste de produits.</li>
+<li>Les huit produits suivis : maïs blanc, sorgho rouge, mil, riz local décortiqué, niébé, soja, igname et manioc frais.</li>
+<li>Pour chaque produit, l'enquêteur note le prix demandé, le prix accepté, la quantité, le type de vendeur, l'origine et la qualité.</li>
+<li>Chaque fiche est liée à une photo du produit, légendée avec le code de l'enquêteur, la date et le numéro de stand. Une photo absente ou réutilisée annule la fiche.</li>
+<li>Une semaine est validée quand l'enquêteur a relevé au moins 70 % de sa liste de produits.</li>
+<li>Seuls des codes sont utilisés dans les bilans : le nom d'un enquêteur n'est jamais publié sans son accord.</li>
+</ul>
 
-<section>
-    <h2>Current Scale</h2>
-    <div class="stats">
-        <div class="stat">
-            <div class="number">386</div>
-            <div class="label">Pre-selected Field Collectors</div>
-        </div>
-        <div class="stat">
-            <div class="number">710</div>
-            <div class="label">Total Applications Received</div>
-        </div>
-        <div class="stat">
-            <div class="number">5</div>
-            <div class="label">Regions Covered</div>
-        </div>
-    </div>
+<h2>Saison 1 : du 9 novembre au 6 décembre 2026</h2>
+<p>Sur 710 candidatures, 24 enquêteurs ont été retenus pour le pilote. Quinze figurent au bilan final. Neuf ont validé au moins trois semaines sur quatre et reçoivent une attestation. Plus de 300 fiches de prix ont été reçues.</p>
+<p>La saison a aussi montré ce qu'il faut corriger. Les mots « grand bol » et « petit bol » n'avaient pas de définition commune, ce qui rend certains prix difficiles à comparer. Pour la saison 2, les unités seront définies avec précision avant le départ.</p>
 
-    <div class="regions">
-        <div class="region"><strong>Region de la Kara</strong> — 254 applications</div>
-        <div class="region"><strong>Region Maritime</strong> — 186 applications</div>
-        <div class="region"><strong>Region Centrale</strong> — 97 applications</div>
-        <div class="region"><strong>Region des Savanes</strong> — 89 applications</div>
-        <div class="region"><strong>Region des Plateaux</strong> — 84 applications</div>
-    </div>
+<h2>Attestations</h2>
+<p>Les enquêteurs qui valident au moins trois semaines sur quatre reçoivent une attestation numérotée, avec un QR code. Toute personne peut en contrôler l'authenticité sur la page <a href="verifier.html">Vérifier une attestation</a>.</p>
 
-    <p style="font-size:0.9em; color:#555; margin-top:10px;">
-        Collector profile : majority hold a Licence degree or above.
-        96.9% own a functional smartphone.
-        386 pre-selected. Training scheduled for September 2026.
-    </p>
-</section>
+<h2>La suite</h2>
+<p>La saison 2 est en préparation. L'objectif est d'étendre la collecte à d'autres marchés, puis aux cinq régions du Togo, et de réunir assez de semaines de relevés pour tester des prévisions de prix. Elles ne seront publiées que lorsque leur marge d'erreur sera connue.</p>
 
-<section>
-    <h2>Institutional Partners (In Progress)</h2>
-    <div class="partners">
-        <p>Formal audience requests submitted — August 2026 :</p>
-        <p>— ANSAT (Agence Nationale de Securite Alimentaire du Togo)</p>
-        <p>— NSCT (Nouvelle Societe Cotonniere du Togo)</p>
-        <p>— DSID (Direction des Statistiques Agricoles)</p>
-        <p style="margin-top:12px; font-style:italic; color:#555;">
-            Audience granted by NSCT Regional Direction, Kara — August 28, 2026.
-            Formal dossier submitted to NSCT General Direction, Atakpame.
-        </p>
-    </div>
-</section>
+<h2>Autres travaux</h2>
+<p>Justin Kelem a aussi construit un système de prédiction de l'abandon scolaire : <a href="https://github.com/justinkelem708-ops/student-dropout-prediction">code sur GitHub</a>, <a href="https://student-dropout-prediction-fxj3vscls4vnxm9hpj2263.streamlit.app">démonstration</a> et <a href="https://huggingface.co/datasets/justin-kelem/student-dropout-prediction">jeu de données</a>.</p>
 
-<section>
-    <h2>Research Scope</h2>
-    <p>
-        Target commodities : Maize, Soybean, Sesame, Sorghum, Cowpea, Cotton.
-        Data collected : weekly market prices, volumes, storage conditions,
-        seller profiles, buyer-seller price spreads (information asymmetry index).
-    </p>
-    <p>
-        External data integrated : FAO GIEWS historical prices, World Bank
-        agricultural indicators, OpenWeatherMap climate variables.
-    </p>
-    <p>
-        Primary research question : Can a multi-source machine learning system
-        predict agricultural price instability 30-60 days ahead in low-infrastructure
-        West African markets ?
-    </p>
-</section>
-
-<section>
-    <h2>Related Work</h2>
-    <div class="links">
-        <a href="https://github.com/justinkelem708-ops/student-dropout-prediction"
-           target="_blank">GitHub — Dropout Prediction System</a>
-        <a href="https://student-dropout-prediction-fxj3vscls4vnxm9hpj2263.streamlit.app"
-           target="_blank">Live Demo — ML Application</a>
-        <a href="https://huggingface.co/datasets/justin-kelem/student-dropout-prediction"
-           target="_blank">Hugging Face Dataset</a>
-    </div>
-</section>
-
-<div class="contact">
-    <h2 style="border:none; padding:0; margin-bottom:16px; color:white;">Contact</h2>
-    <p>Research inquiries and institutional partnerships :</p>
-    <p style="margin-top:12px;">
-        <a href="mailto:agridataresearch@gmail.com">agridataresearch@gmail.com</a>
-    </p>
-    <p style="margin-top:8px; font-size:0.9em; opacity:0.8;">
-        Justin Kelem — Scientific Coordinator, AgriData Togo
-    </p>
+<h2>Contact</h2>
+<p>Justin Kelem, fondateur et responsable d'AgriData Togo<br><a href="mailto:agridataresearch@gmail.com">agridataresearch@gmail.com</a></p>
+<footer>Dernière mise à jour : 16 décembre 2026. Code du site : <a href="https://github.com/justinkelem708-ops/agridata-togo">github.com/justinkelem708-ops/agridata-togo</a></footer>
 </div>
-
-<footer>
-    AgriData Togo — Independent Research Initiative — 2026
-</footer>
-
 </body>
 </html>
