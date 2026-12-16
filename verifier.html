@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vérifier une attestation · AgriData Togo</title>
+<meta name="description" content="Contrôler l&#x27;authenticité d&#x27;une attestation de participation AgriData Togo.">
+<style>
+:root{--bg:#fbfaf6;--fg:#222622;--mut:#666d66;--ac:#1f5c3d;--rule:#d8d5c8;--bad:#9b2d20;--box:#f1efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#171b18;--fg:#e6e9e5;--mut:#9ca69e;--ac:#6bbd92;--rule:#34403a;--bad:#ff9080;--box:#202722}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.65 Georgia,'Times New Roman',serif;padding-inline:20px}
+.w{max-width:40rem;margin:0 auto;padding-block:24px 56px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;font:15px/1.4 system-ui,sans-serif;padding-bottom:14px;border-bottom:1px solid var(--rule);margin-bottom:34px}
+nav b{margin-right:auto}nav a{color:var(--fg)}
+h1{font-size:34px;line-height:1.2;margin:0 0 6px;font-weight:700}h2{font-size:22px;margin:40px 0 8px;line-height:1.3}
+p{margin:0 0 14px}ul{margin:0 0 14px;padding-left:22px}li{margin-bottom:5px}a{color:var(--ac)}
+.lead{font-size:20px;color:var(--mut);margin-bottom:22px}.mut{color:var(--mut)}
+footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--rule);font:14px/1.5 system-ui,sans-serif;color:var(--mut)}
+form{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 26px;font-family:system-ui,sans-serif}
+input{flex:1;min-width:210px;padding:12px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--fg);font:18px ui-monospace,Menlo,monospace;text-transform:uppercase}
+button{padding:12px 20px;border:0;border-radius:6px;background:var(--ac);color:var(--bg);font:600 16px system-ui,sans-serif;cursor:pointer}
+.res{border-left:5px solid var(--ac);background:var(--box);padding:16px 20px;margin-bottom:26px;font-family:system-ui,sans-serif}
+.res.bad{border-color:var(--bad)}.res h2{margin:0 0 10px;font-size:20px;font-family:Georgia,serif}
+dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:5px 18px;font-size:16px}dt{color:var(--mut)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="w">
+<nav><b>AgriData Togo</b><a href="./">Accueil</a><a href="verifier.html">Vérifier une attestation</a></nav>
+<h1>Vérifier une attestation</h1>
+<p class="lead">Entrez le numéro inscrit sur le document, ou scannez son QR code.</p>
+<form id="f"><input id="n" placeholder="AGD-S1-XXXXXX" maxlength="14" autocomplete="off" aria-label="Numéro de l'attestation"><button type="submit">Vérifier</button></form>
+<div id="out" aria-live="polite"></div>
+<p>Comparez avec le document que vous avez en main : le numéro, les initiales du titulaire, le marché, les semaines validées et le nombre de fiches doivent être identiques. Si le numéro est introuvable, ou si une information diffère, l'attestation n'est pas authentique.</p>
+<p class="mut">Cette page n'affiche jamais le nom complet du titulaire. Pour toute question : <a href="mailto:agridataresearch@gmail.com">agridataresearch@gmail.com</a>.</p>
+</div>
+<script>
+var D=[{"n": "AGD-S1-YDDH5S", "i": "A. K. E.", "m": "Marché de Bangeli", "s": 3, "f": 20, "d": "15 décembre 2026", "st": "valide"}, {"n": "AGD-S1-JEX57T", "i": "G. K.", "m": "Marché de Bassar ville", "s": 4, "f": 16, "d": "15 décembre 2026", "st": "valide"}, {"n": "AGD-S1-MAZ9WG", "i": "A. E. N.", "m": "Marché de Tiwindè", "s": 3, "f": 16, "d": "15 décembre 2026", "st": "valide"}, {"n": "AGD-S1-RGQZBS", "i": "B. D.", "m": "Marché de Bafilo", "s": 3, "f": 21, "d": "15 décembre 2026", "st": "valide"}, {"n": "AGD-S1-3W4E2H", "i": "D. A.", "m": "Nouveau marché de Kara (Lama)", "s": 4, "f": 21, "d": "15 décembre 2026", "st": "valide"}, {"n": "AGD-S1-JBNJQ3", "i": "T. P.", "m": "Marché de Lassa Elimdé", "s": 3, "f": 24, "d": "15 décembre 2026", "st": "valide"}, {"n": "AGD-S1-V84HGF", "i": "A. E.", "m": "Nouveau marché de Kara (Lama)", "s": 4, "f": 29, "d": "15 décembre 2026", "st": "valide"}, {"n": "AGD-S1-236WJ9", "i": "B. N.", "m": "Marché de Wakada", "s": 3, "f": 18, "d": "15 décembre 2026", "st": "valide"}, {"n": "AGD-S1-36JJKB", "i": "P. É.", "m": "Nouveau marché de Kara (Lama)", "s": 4, "f": 47, "d": "15 décembre 2026", "st": "valide"}];
+var out=document.getElementById('out'),inp=document.getElementById('n');
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function show(q){q=(q||'').trim().toUpperCase();if(!q){out.innerHTML='';return}
+ var r=null;for(var i=0;i<D.length;i++){if(D[i].n===q)r=D[i]}
+ if(!r){out.innerHTML='<div class="res bad"><h2>Numéro introuvable</h2><p>Aucune attestation ne porte le numéro '+esc(q)+'. Vérifiez la saisie. Si ce numéro est bien celui du document, le document n\'est pas authentique.</p></div>';return}
+ var rev=r.st!=='valide';
+ out.innerHTML='<div class="res'+(rev?' bad':'')+'"><h2>'+(rev?'Attestation révoquée':'Attestation valide')+'</h2><dl><dt>Numéro</dt><dd>'+esc(r.n)+'</dd><dt>Titulaire</dt><dd>'+esc(r.i)+' (initiales)</dd><dt>Saison</dt><dd>Saison 1, du 9 novembre au 6 décembre 2026</dd><dt>Marché</dt><dd>'+esc(r.m)+'</dd><dt>Semaines validées</dt><dd>'+r.s+' sur 4</dd><dt>Fiches enregistrées</dt><dd>'+r.f+'</dd><dt>Délivrée le</dt><dd>'+esc(r.d)+'</dd></dl></div>'}
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();show(inp.value);try{history.replaceState(null,'','?n='+encodeURIComponent(inp.value.trim().toUpperCase()))}catch(x){}});
+var m=/[?&]n=([^&]+)/.exec(location.search);if(m){inp.value=decodeURIComponent(m[1]);show(inp.value)}
+</script>
+</body>
+</html>
